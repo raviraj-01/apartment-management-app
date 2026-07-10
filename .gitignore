@@ -1,0 +1,7 @@
+.venv/
+.tmp/
+__pycache__/
+*.pyc
+*.pyc.*
+apartment_maintenance.db
+uvicorn.*.log

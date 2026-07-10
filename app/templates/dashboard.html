@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% set resource = none %}
+{% block content %}
+<header class="page-header">
+  <div>
+    <p class="eyebrow">Dashboard</p>
+    <h1>Apartment Maintenance Management</h1>
+  </div>
+  <a class="api-link" href="/docs">REST API Docs</a>
+</header>
+
+<section class="stats-grid">
+  {% for key, item in resources.items() %}
+    <a class="stat-card" href="/manage/{{ key }}">
+      <span>{{ item.title }}</span>
+      <strong>{{ counts[key] }}</strong>
+      <small>Open module</small>
+    </a>
+  {% endfor %}
+</section>
+{% endblock %}

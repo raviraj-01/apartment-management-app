@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title | default("Apartment Maintenance") }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', path='/css/styles.css') }}">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="/">
+      <span class="brand-mark">AM</span>
+      <span>Apartment Maintenance</span>
+    </a>
+    <nav>
+      {% for key, item in resources.items() %}
+        <a href="/manage/{{ key }}" class="{{ 'active' if resource and resource.key == key else '' }}">{{ item.title }}</a>
+      {% endfor %}
+    </nav>
+  </aside>
+  <main class="shell">
+    {% block content %}{% endblock %}
+  </main>
+  <script src="{{ url_for('static', path='/js/app.js') }}"></script>
+</body>
+</html>
